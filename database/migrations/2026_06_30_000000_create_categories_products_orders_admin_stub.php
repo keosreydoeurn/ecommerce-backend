@@ -35,6 +35,28 @@ return new class extends Migration
             });
         }
 
+        if (!Schema::hasTable('carts')) {
+            Schema::create('carts', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+                $table->decimal('total', 10, 2)->default(0);
+                $table->integer('items_count')->default(0);
+                $table->timestamps();
+            });
+        }
+
+        if (!Schema::hasTable('cart_items')) {
+            Schema::create('cart_items', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('cart_id')->constrained('carts')->cascadeOnDelete();
+                $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
+                $table->integer('quantity')->default(1);
+                $table->decimal('price', 10, 2)->default(0);
+                $table->decimal('total', 10, 2)->default(0);
+                $table->timestamps();
+            });
+        }
+
         if (!Schema::hasTable('orders')) {
             Schema::create('orders', function (Blueprint $table) {
                 $table->id();

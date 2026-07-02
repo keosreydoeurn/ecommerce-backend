@@ -37,4 +37,8 @@ class Kernel extends HttpKernel
     'auth:sanctum' => \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
     // ...
 ];
+protected $routeMiddleware = [
+    // ... other middleware
+    'admin' => \App\Http\Middleware\Admin::class,
+];
 }

@@ -8,17 +8,19 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::table('carts', function (Blueprint $table) {
-            if (!Schema::hasColumn('carts', 'user_id')) {
-                $table->unsignedBigInteger('user_id')->after('id');
-            }
-            if (!Schema::hasColumn('carts', 'total')) {
-                $table->decimal('total', 10, 2)->default(0)->after('user_id');
-            }
-            if (!Schema::hasColumn('carts', 'items_count')) {
-                $table->integer('items_count')->default(0)->after('total');
-            }
-        });
+        if (Schema::hasTable('carts')) {
+            Schema::table('carts', function (Blueprint $table) {
+                if (!Schema::hasColumn('carts', 'user_id')) {
+                    $table->unsignedBigInteger('user_id')->after('id');
+                }
+                if (!Schema::hasColumn('carts', 'total')) {
+                    $table->decimal('total', 10, 2)->default(0)->after('user_id');
+                }
+                if (!Schema::hasColumn('carts', 'items_count')) {
+                    $table->integer('items_count')->default(0)->after('total');
+                }
+            });
+        }
     }
 
     public function down()
